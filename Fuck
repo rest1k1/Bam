@@ -1,0 +1,321 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace LabWork23.Models
+{
+    [Table("LW23Games")]
+    public class LW23Game
+    {
+        [Key]
+        [Column("idGame")]
+        public int IdGame { get; set; }
+
+        [Required]
+        [MaxLength(100)]
+        [Column("name")]
+        public string Name { get; set; } = string.Empty;
+
+        [MaxLength(500)]
+        [Column("description")]
+        public string? Description { get; set; }
+
+        [Column("idCategory")]
+        public int IdCategory { get; set; }
+
+        [Column("price", TypeName = "decimal(10,2)")]
+        public decimal Price { get; set; }
+
+        [MaxLength(120)]
+        [Column("logoFile")]
+        public string? LogoFile { get; set; }
+    }
+}
+
+
+
+
+using LabWork23.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace LabWork23.Data
+{
+    public class AppDbContext : DbContext
+    {
+        public DbSet<LW23Game> LW23Games { get; set; } = null!;
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            // Измени под свой сервер, если нужно
+            optionsBuilder.UseSqlServer(
+                @"Server=(localdb)\MSSQLLocalDB;Database=LabWork23DB;Trusted_Connection=True;TrustServerCertificate=True;");
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<LW23Game>(entity =>
+            {
+                entity.ToTable("LW23Games");
+                entity.HasKey(e => e.IdGame);
+                entity.Property(e => e.IdGame).ValueGeneratedOnAdd();
+            });
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+<Window x:Class="LabWork23.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LabWork23 — Импорт логотипов (задание 3.1)"
+        Height="380" Width="520"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Выберите игру:" Margin="0,0,0,5"/>
+        <ComboBox Grid.Row="1" x:Name="cmbGames"
+                  DisplayMemberPath="Name"
+                  SelectedValuePath="IdGame"
+                  Height="28" Margin="0,0,0,15"/>
+
+        <GroupBox Grid.Row="2" Header="Логотип игры (задание 3.1)" Padding="10" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+                           Text="Файл логотипа:" Margin="0,0,0,5"/>
+
+                <TextBox Grid.Row="1" Grid.Column="0" x:Name="txtLogoPath"
+                         IsReadOnly="True" Height="28" VerticalContentAlignment="Center"
+                         Margin="0,0,10,0"/>
+
+                <Button Grid.Row="1" Grid.Column="1" x:Name="btnSelectLogo"
+                        Content="Выбрать..." Width="100" Height="28"
+                        Click="BtnSelectLogo_Click"/>
+            </Grid>
+        </GroupBox>
+
+        <Button Grid.Row="3" x:Name="btnSave"
+                Content="Сохранить" Width="150" Height="35"
+                HorizontalAlignment="Left"
+                Click="BtnSave_Click"/>
+
+        <TextBlock Grid.Row="4" Margin="0,15,0,0" TextWrapping="Wrap"
+                   Foreground="Gray"
+                   Text="При нажатии «Сохранить»:&#x0a;• имя файла записывается в поле logoFile выбранной игры&#x0a;• файл копируется в папку GamesLogo рядом с .exe"/>
+    </Grid>
+</Window>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+using System;
+using System.IO;
+using System.Linq;
+using System.Windows;
+using LabWork23.Data;
+using LabWork23.Models;
+using Microsoft.Win32;
+
+namespace LabWork23.Views
+{
+    public partial class MainWindow : Window
+    {
+        private readonly AppDbContext _db = new AppDbContext();
+        private string? _selectedLogoPath;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+            LoadGames();
+        }
+
+        private void LoadGames()
+        {
+            try
+            {
+                var games = _db.LW23Games
+                               .OrderBy(g => g.Name)
+                               .ToList();
+
+                cmbGames.ItemsSource = games;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Не удалось загрузить игры из БД.\n\n" +
+                    "Убедитесь, что выполнен скрипт LW23Games.sql\n" +
+                    "и строка подключения верна.\n\n" + ex.Message,
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnSelectLogo_Click(object sender, RoutedEventArgs e)
+        {
+            var ofd = new OpenFileDialog
+            {
+                Title = "Выберите файл логотипа",
+                Filter = "Изображения|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Все файлы|*.*"
+            };
+
+            if (ofd.ShowDialog() == true)
+            {
+                _selectedLogoPath = ofd.FileName;
+                txtLogoPath.Text = Path.GetFileName(_selectedLogoPath);
+            }
+        }
+
+        private void BtnSave_Click(object sender, RoutedEventArgs e)
+        {
+            if (cmbGames.SelectedItem is not LW23Game selectedGame)
+            {
+                MessageBox.Show("Выберите игру.", "Внимание",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (string.IsNullOrEmpty(_selectedLogoPath) || !File.Exists(_selectedLogoPath))
+            {
+                MessageBox.Show("Выберите файл логотипа.", "Внимание",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            try
+            {
+                string fileName = Path.GetFileName(_selectedLogoPath);
+
+                // Папка GamesLogo рядом с .exe
+                string logoFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "GamesLogo");
+                if (!Directory.Exists(logoFolder))
+                    Directory.CreateDirectory(logoFolder);
+
+                string destPath = Path.Combine(logoFolder, fileName);
+                File.Copy(_selectedLogoPath, destPath, true);
+
+                // Запись имени файла в БД
+                selectedGame.LogoFile = fileName;
+                _db.SaveChanges();
+
+                MessageBox.Show(
+                    $"Логотип «{fileName}» сохранён для игры «{selectedGame.Name}».\nФайл: {destPath}",
+                    "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                int currentId = selectedGame.IdGame;
+                LoadGames();
+                cmbGames.SelectedValue = currentId;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка:\n" + ex.Message,
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            _db.Dispose();
+            base.OnClosed(e);
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+<Application x:Class="LabWork23.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="Views/MainWindow.xaml">
+    <Application.Resources>
+    </Application.Resources>
+</Application>
+
+
+
+
+
+
+
+
+
+
+
+IF OBJECT_ID('dbo.LW23Games', 'U') IS NOT NULL
+    DROP TABLE dbo.LW23Games;
+GO
+
+CREATE TABLE LW23Games (
+    idGame      INT             NOT NULL IDENTITY(1,1),
+    name        VARCHAR(100)    NOT NULL,
+    description VARCHAR(500)    NULL,
+    idCategory  INT             NOT NULL,
+    price       DECIMAL(10,2)   NOT NULL,
+    logoFile    NVARCHAR(120)   NULL,
+    PRIMARY KEY (idGame)
+);
+GO
+
+INSERT INTO LW23Games (name, description, idCategory, price) VALUES
+('SimCity', 'Градостроительный симулятор снова с вами! Создайте город своей мечты', 2, 1499.00),
+('TITANFALL', 'Эта игра перенесет вас во вселенную, где малое противопоставляется большому', 1, 2299.00),
+('Battlefield 4', 'Battlefield 4 – определяющий для жанра боевик', 1, 899.40),
+('The Sims 4', 'В реальности каждому человеку дано прожить лишь одну жизнь', 2, 15.00),
+('Dark Souls 2', 'Продолжение знаменитого ролевого экшена', 3, 949.00),
+('The Elder Scrolls V: Skyrim', 'После убийства короля Скайрима империя на грани катастрофы', 3, 1399.00),
+('FIFA 14', 'Достоверный, красивый, эмоциональный футбол!', 2, 699.00),
+('Need for Speed Rivals', 'Сотрите грань между одиночным и многопользовательским режимом', 2, 15.00),
+('Crysis 3', 'Действие игры разворачивается в 2047 году', 1, 1299.00),
+('Dead Space 3', 'Айзек Кларк и Джон Карвер отправляются в космическое путешествие', 1, 499.00);
+GO
+
+
+
