@@ -352,3 +352,29 @@ IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
 
 
 
+
+
+
+
+
+
+
+builder.Services.AddOpenApi();
+
+
+
+
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi(); // Генерирует JSON-документ OpenAPI
+    app.MapScalarApiReference(); // Включает UI Scalar
+}
+
+
+
+
+
+
+
+
