@@ -1,0 +1,65 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace ВашПроект.Models // замените ВашПроект на название вашего решения
+{
+    public class Session
+    {
+        [Key] // Обязательно для генератора!
+        public int Id { get; set; }
+
+        [Display(Name = "Название фильма")]
+        public string MovieName { get; set; } // Если есть связь с таблицей Фильмы, тут будет FilmId
+
+        [Display(Name = "Номер зала")]
+        public string HallNumber { get; set; }
+
+        [Display(Name = "Время начала")]
+        public DateTime StartTime { get; set; }
+    }
+}
+
+
+
+
+
+using System.ComponentModel.DataAnnotations;
+
+namespace ВашПроект.Models
+{
+    public class Visitor
+    {
+        [Key] // Обязательно для генератора!
+        public int Id { get; set; }
+
+        [Display(Name = "Имя посетителя")]
+        public string Name { get; set; }
+
+        [Display(Name = "Электронная почта")]
+        public string Email { get; set; }
+    }
+}
+
+
+
+
+
+
+
+public DbSet<Session> Sessions { get; set; }
+public DbSet<Visitor> Visitors { get; set; }
+
+
+
+
+
+
+
+<li class="nav-item">
+    <a class="nav-link text-dark" asp-area="" asp-page="/Sessions/Index">Сеансы</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link text-dark" asp-area="" asp-page="/Visitors/Index">Посетители</a>
+</li>
+
+
+
