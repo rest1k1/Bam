@@ -1,0 +1,341 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?application progid="SMath Solver" version="1.5.0.9678"?>
+<worksheet xmlns="http://smath.info/schemas/worksheet/1.0">
+  <settings ppi="96">
+    <identity>
+      <id>b2c3d4e5-6f70-8901-bcde-f12345678901</id>
+      <revision>4</revision>
+    </identity>
+    <calculation>
+      <precision>4</precision>
+      <exponentialThreshold>5</exponentialThreshold>
+      <trailingZeros>false</trailingZeros>
+      <significantDigitsMode>false</significantDigitsMode>
+      <mixedNumbers>false</mixedNumbers>
+      <roundingMode>0</roundingMode>
+      <approximateEqualAccuracy>3</approximateEqualAccuracy>
+      <fractions>decimal</fractions>
+    </calculation>
+    <pageModel active="false" viewMode="2" printGrid="false" printAreas="true" simpleEqualsOnly="false" printBackgroundImages="true" hideElementsHighlightings="true">
+      <paper id="0" orientation="Portrait" width="850" height="1100" />
+      <margins left="39" right="39" top="49" bottom="49" />
+      <header alignment="Center" color="#a9a9a9">&amp;[DATE] &amp;[TIME] - &amp;[FILENAME]</header>
+      <footer alignment="Center" color="#a9a9a9">&amp;[PAGENUM] / &amp;[COUNT]</footer>
+      <backgrounds />
+    </pageModel>
+    <dependencies>
+      <assembly name="SMath Core" version="1.75.9678.0" guid="a37cba83-b69c-4c71-9992-55ff666763bd" />
+      <assembly name="MathRegion" version="1.75.9678.0" guid="02f1ab51-215b-466e-a74d-5d8b1cf85e8d" />
+      <assembly name="SpecialFunctions" version="1.75.9678.0" guid="2814e667-4e12-48b1-8d51-194e480eabc5" />
+      <assembly name="TextRegion" version="1.75.9678.0" guid="485d28c5-349a-48b6-93be-12a35a1c1e39" />
+      <assembly name="PlotRegion" version="1.75.9678.0" guid="c451c2b5-798b-4f08-b9ec-b90963d1ddaa" />
+    </dependencies>
+  </settings>
+  <regions type="content">
+    <region left="18" top="9" width="371" height="23" color="#000000" fontSize="10">
+      <text lang="rus" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>Вариант 5. Первая интерполяционная формула Ньютона</p>
+        </content>
+      </text>
+    </region>
+    <region left="18" top="54" width="62" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">h</e>
+          <e type="operand">0.5</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="18" top="81" width="1036" height="53" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">x</e>
+          <e type="function" args="1">P</e>
+          <e type="operand">1.23</e>
+          <e type="operand">x</e>
+          <e type="operand">0.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">h</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">1.08</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">x</e>
+          <e type="operand">0.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operand">x</e>
+          <e type="operand">0.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">h</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">2</e>
+          <e type="operator" args="1">!</e>
+          <e type="bracket">(</e>
+          <e type="operand">h</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">0.58</e>
+          <e type="operator" args="1">-</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">x</e>
+          <e type="operand">0.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operand">x</e>
+          <e type="operand">0.9</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">x</e>
+          <e type="operand">1.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">3</e>
+          <e type="operator" args="1">!</e>
+          <e type="bracket">(</e>
+          <e type="operand">h</e>
+          <e type="operand">3</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">0.58</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">x</e>
+          <e type="operand">0.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operand">x</e>
+          <e type="operand">0.9</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">x</e>
+          <e type="operand">1.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">x</e>
+          <e type="operand">1.9</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">4</e>
+          <e type="operator" args="1">!</e>
+          <e type="bracket">(</e>
+          <e type="operand">h</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">0.18</e>
+          <e type="operator" args="1">-</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="18" top="162" width="249" height="72" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">B</e>
+          <e type="operand">0.4</e>
+          <e type="operand">0.9</e>
+          <e type="operand">1.4</e>
+          <e type="operand">1.9</e>
+          <e type="operand">2.4</e>
+          <e type="operand">1.23</e>
+          <e type="operand">2.31</e>
+          <e type="operand">2.81</e>
+          <e type="operand">3.31</e>
+          <e type="operand">4.21</e>
+          <e type="operand" style="string">x</e>
+          <e type="operand" style="string">x</e>
+          <e type="operand" style="string">x</e>
+          <e type="operand" style="string">x</e>
+          <e type="operand" style="string">x</e>
+          <e type="operand">3</e>
+          <e type="operand">5</e>
+          <e type="function" args="17">mat</e>
+          <e type="function" args="1">transpose</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="297" top="162" width="123" height="25" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">0.7</e>
+          <e type="function" args="1">P</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">1.9861</e>
+        </result>
+      </math>
+    </region>
+    <region left="9" top="261" width="400" height="280" color="#000000" fontSize="10">
+      <plot type="2d" render="lines" scale_x="6.33348230787994" scale_y="4.22232153858663" scale_z="2.11116076929331" rotate_x="0" rotate_y="0" rotate_z="0" transpose_x="-39" transpose_y="-118" transpose_z="0">
+        <input>
+          <e type="operand">x</e>
+          <e type="function" args="1">P</e>
+          <e type="operand">x</e>
+          <e type="operand">0.2</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="operand">x</e>
+          <e type="operand">2.6</e>
+          <e type="operator" args="2">&lt;</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">B</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">sys</e>
+        </input>
+      </plot>
+    </region>
+    <region left="0" top="990" width="299" height="23" color="#000000" fontSize="10">
+      <text lang="rus" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>Вторая интерполяционная формула Ньютона</p>
+        </content>
+      </text>
+    </region>
+    <region left="0" top="1035" width="1009" height="53" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">x</e>
+          <e type="function" args="1">P1</e>
+          <e type="operand">4.21</e>
+          <e type="operand">x</e>
+          <e type="operand">2.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">h</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">0.9</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">x</e>
+          <e type="operand">2.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operand">x</e>
+          <e type="operand">2.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">h</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">2</e>
+          <e type="operator" args="1">!</e>
+          <e type="bracket">(</e>
+          <e type="operand">h</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">0.4</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">x</e>
+          <e type="operand">2.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operand">x</e>
+          <e type="operand">1.9</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">x</e>
+          <e type="operand">1.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">3</e>
+          <e type="operator" args="1">!</e>
+          <e type="bracket">(</e>
+          <e type="operand">h</e>
+          <e type="operand">3</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">0.4</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">x</e>
+          <e type="operand">2.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operand">x</e>
+          <e type="operand">1.9</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">x</e>
+          <e type="operand">1.4</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">x</e>
+          <e type="operand">0.9</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">4</e>
+          <e type="operator" args="1">!</e>
+          <e type="bracket">(</e>
+          <e type="operand">h</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">0.18</e>
+          <e type="operator" args="1">-</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="9" top="1116" width="131" height="25" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">2.3</e>
+          <e type="function" args="1">P1</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">3.9848</e>
+        </result>
+      </math>
+    </region>
+    <region left="18" top="1215" width="400" height="280" color="#000000" fontSize="10">
+      <plot type="2d" render="lines" scale_x="6.23976623626257" scale_y="4.15984415750838" scale_z="2.07992207875419" rotate_x="0" rotate_y="0" rotate_z="0" transpose_x="-31" transpose_y="-135" transpose_z="0">
+        <input>
+          <e type="operand">x</e>
+          <e type="function" args="1">P1</e>
+          <e type="operand">x</e>
+          <e type="operand">0.2</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="operand">x</e>
+          <e type="operand">2.6</e>
+          <e type="operator" args="2">&lt;</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">B</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">sys</e>
+        </input>
+      </plot>
+    </region>
+  </regions>
+</worksheet>
