@@ -301,3 +301,54 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 
 
+
+
+
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=MyApiDb;Trusted_Connection=True;"
+  },
+  "Jwt": {
+    "Key": "ЭтотКлючДолженБытьОченьДлиннымИСекретнымМинимум32Символа!",
+    "Issuer": "MyAuthServer",
+    "Audience": "MyApiClient",
+    "LifetimeMinutes": 60
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var jwtKey = builder.Configuration["Jwt:Key"];
+
+if (string.IsNullOrWhiteSpace(jwtKey))
+{
+    throw new InvalidOperationException("JWT ключ (Jwt:Key) не найден в appsettings.json!");
+}
+
+// Теперь используйте jwtKey вместо прямого обращения:
+IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+
+
+
+
+
+
