@@ -480,3 +480,180 @@ namespace WebApplication1.Controllers
 }
 
 
+
+
+
+
+
+
+
+namespace WebApplication1.Models
+{
+    public class LoginRequest
+    {
+        public string Login { get; set; }
+        public string Password { get; set; }
+    }
+}
+
+
+
+
+
+
+
+namespace WebApplication1.Models
+{
+    public class TokenResponse
+    {
+        public string Token { get; set; }
+        public string? RefreshToken { get; set; }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+б
+
+
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+
+namespace WebApplication1.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class AuthController : ControllerBase
+    {
+        private readonly UserManager<IdentityUser> _userManager;
+        private readonly RoleManager<IdentityRole> _roleManager;
+
+        public AuthController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+        {
+            _userManager = userManager;
+            _roleManager = roleManager;
+        }
+
+        // 5.1.1 РЕГИСТРАЦИЯ
+        [HttpPost("register")]
+        public async Task<IActionResult> Register([FromBody] LoginRequest request)
+        {
+            var user = new IdentityUser { UserName = request.Login };
+            var result = await _userManager.CreateAsync(user, request.Password); // Пароль хэшируется тут
+
+            if (!result.Succeeded) return BadRequest(result.Errors);
+
+            // Роль по умолчанию
+            if (!await _roleManager.RoleExistsAsync("посетитель"))
+                await _roleManager.CreateAsync(new IdentityRole("посетитель"));
+                
+            await _userManager.AddToRoleAsync(user, "посетитель");
+
+            return Ok(new { message = "Пользователь создан" });
+        }
+
+        // 5.1.2 ЛОГИН
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] LoginRequest request)
+        {
+            var user = await _userManager.FindByNameAsync(request.Login);
+            if (user == null) return Unauthorized();
+
+            var isPasswordValid = await _userManager.CheckPasswordAsync(user, request.Password);
+            if (!isPasswordValid) return Unauthorized();
+
+            var token = await GenerateToken(user);
+            return Ok(new TokenResponse { Token = token });
+        }
+
+        private async Task<string> GenerateToken(IdentityUser user)
+        {
+            var role = (await _userManager.GetRolesAsync(user)).FirstOrDefault() ?? "посетитель";
+            
+            // Claims (id, login, role)
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, user.Id),
+                new Claim(ClaimTypes.Name, user.UserName),
+                new Claim(ClaimTypes.Role, role)
+            };
+
+            // Издатель, потребитель, ключ
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("12345678123456781234567812345678"));
+            var token = new JwtSecurityToken(
+                issuer: "MyAuthServer",
+                audience: "MyApiClient",
+                claims: claims,
+                expires: DateTime.UtcNow.AddMinutes(60),
+                signingCredentials: new SigningCredentials(key, SecurityAlgorithms.HmacSha256)
+            );
+
+            return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+
+// ... ваши существующие builder.Services ...
+
+// Подключение базы прямо тут (чтобы не лезть в appsettings)
+builder.Services.AddDbContext<ApplicationDbContext>(opt => 
+    opt.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=LabDb;Trusted_Connection=True;"));
+
+// Подключение пользователей
+builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+    .AddEntityFrameworkStores<ApplicationDbContext>();
+
+
+
+
+
+
+
+
+
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
+namespace WebApplication1
+{
+    public class ApplicationDbContext : IdentityDbContext
+    {
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
