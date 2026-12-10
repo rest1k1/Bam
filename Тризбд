@@ -378,3 +378,105 @@ if (app.Environment.IsDevelopment())
 
 
 
+
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+
+app.Run();
+
+
+
+
+
+
+
+
+
+
+
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+
+namespace WebApplication1.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class AuthController : ControllerBase
+    {
+        // GET: api/<AuthController>
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
+        public IEnumerable<string> Get()
+        {
+            return new string[] { "value1", "value2" };
+        }
+
+        // GET api/<AuthController>/5
+        [HttpGet("{id}")]
+        public string Get(int id)
+        {
+            return id.ToString();
+        }
+
+        // POST api/<AuthController>
+        [HttpPost("login")]
+        public IActionResult Post(string login, string password)
+        {
+            bool isFind = false;
+            if (isFind)
+                return Unauthorized();
+            return Ok(GenerateToken(login, "visitor"));
+        }
+
+        private string GenerateToken(string userName, string role)
+        {
+            var secret = "12345678123456781234567812345678";
+            var key = Encoding.UTF8.GetBytes(secret);
+
+            var credentials = new SigningCredentials(
+                new SymmetricSecurityKey(key),
+                SecurityAlgorithms.HmacSha256);
+
+            var claims = new List<Claim>()
+            {
+                new(ClaimTypes.NameIdentifier, "123"),
+                new(ClaimTypes.Role, role),
+                new("login", userName),
+                new("role", role),
+                new("role", "guest"),
+            };
+
+            var token = new JwtSecurityToken(
+                signingCredentials: credentials,
+                claims: claims,
+                expires: DateTime.UtcNow.AddMinutes(15)
+            );
+
+            return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+    }
+}
+
+
