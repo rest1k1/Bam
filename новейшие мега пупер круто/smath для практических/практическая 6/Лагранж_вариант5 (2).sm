@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?application progid="SMath Solver" version="1.5.0.9678"?>
+<worksheet xmlns="http://smath.info/schemas/worksheet/1.0">
+  <settings ppi="96">
+    <identity>
+      <id>a1b2c3d4-5e6f-7890-abcd-ef1234567890</id>
+      <revision>5</revision>
+    </identity>
+    <calculation>
+      <precision>4</precision>
+      <exponentialThreshold>5</exponentialThreshold>
+      <trailingZeros>false</trailingZeros>
+      <significantDigitsMode>false</significantDigitsMode>
+      <mixedNumbers>false</mixedNumbers>
+      <roundingMode>0</roundingMode>
+      <approximateEqualAccuracy>3</approximateEqualAccuracy>
+      <fractions>decimal</fractions>
+    </calculation>
+    <pageModel active="false" viewMode="2" printGrid="false" printAreas="true" simpleEqualsOnly="false" printBackgroundImages="true" hideElementsHighlightings="true">
+      <paper id="0" orientation="Landscape" width="850" height="1100" />
+      <margins left="39" right="39" top="49" bottom="49" />
+      <header alignment="Center" color="#a9a9a9">&amp;[DATE] &amp;[TIME] - &amp;[FILENAME]</header>
+      <footer alignment="Center" color="#a9a9a9">&amp;[PAGENUM] / &amp;[COUNT]</footer>
+      <backgrounds />
+    </pageModel>
+    <dependencies>
+      <assembly name="SMath Core" version="1.75.9678.0" guid="a37cba83-b69c-4c71-9992-55ff666763bd" />
+      <assembly name="MathRegion" version="1.75.9678.0" guid="02f1ab51-215b-466e-a74d-5d8b1cf85e8d" />
+      <assembly name="TextRegion" version="1.75.9678.0" guid="485d28c5-349a-48b6-93be-12a35a1c1e39" />
+      <assembly name="PlotRegion" version="1.75.9678.0" guid="c451c2b5-798b-4f08-b9ec-b90963d1ddaa" />
+    </dependencies>
+  </settings>
+  <regions type="content">
+    <region left="36" top="18" width="404" height="26" color="#000000" fontSize="12">
+      <text lang="rus" fontFamily="Arial" fontSize="12">
+        <content>
+          <p>Вариант 5. Интерполяционный многочлен Лагранжа</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="54" width="458" height="38" color="#000000" fontSize="10">
+      <math decimalPlaces="6">
+        <input>
+          <e type="operand">x</e>
+          <e type="function" args="1">L</e>
+          <e type="operand">-0.239583333</e>
+          <e type="operand">x</e>
+          <e type="operand">3</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">0.635416667</e>
+          <e type="operand">x</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">1.65625</e>
+          <e type="operand">x</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">-0.21875</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="279" top="99" width="328" height="83" color="#000000" fontSize="10">
+      <text lang="rus" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>Многочлен в стандартном виде (коэфф. до 0.001):</p>
+          <p>L(x) = -0.240·x³ + 0.635·x² + 1.656·x - 0.219</p>
+          <p>L(1.36) ≈ 2.606</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="108" width="147" height="25" color="#000000" fontSize="10">
+      <math decimalPlaces="6">
+        <input>
+          <e type="operand">1.36</e>
+          <e type="function" args="1">L</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">2.606355</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="189" width="95" height="81" color="#000000" fontSize="10">
+      <math decimalPlaces="6">
+        <input>
+          <e type="operand">M</e>
+          <e type="operand">-3</e>
+          <e type="operand">7</e>
+          <e type="operand">-1</e>
+          <e type="operand">-1</e>
+          <e type="operand">3</e>
+          <e type="operand">4</e>
+          <e type="operand">5</e>
+          <e type="operand">-6</e>
+          <e type="operand">4</e>
+          <e type="operand">2</e>
+          <e type="function" args="10">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="297" width="251" height="25" color="#000000" fontSize="10">
+      <math decimalPlaces="6">
+        <input>
+          <e type="operand">XY</e>
+          <e type="operand">M</e>
+          <e type="operand" style="string">x</e>
+          <e type="operand">13</e>
+          <e type="operand" style="string">blue</e>
+          <e type="function" args="4">augment</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="351" width="450" height="320" color="#000000" fontSize="10">
+      <plot type="2d" render="lines" scale_x="3.2764303568662" scale_y="2.04776897304138" scale_z="2.04776897304138" rotate_x="0" rotate_y="0" rotate_z="0" transpose_x="-45" transpose_y="-70" transpose_z="0">
+        <input>
+          <e type="operand">XY</e>
+          <e type="operand">x</e>
+          <e type="function" args="1">L</e>
+          <e type="operand">x</e>
+          <e type="operand">6</e>
+          <e type="operator" args="2">&lt;</e>
+          <e type="operand">x</e>
+          <e type="operand">4</e>
+          <e type="operator" args="1">-</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="2">/</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">sys</e>
+        </input>
+      </plot>
+    </region>
+    <region left="513" top="351" width="157" height="173" color="#000000" fontSize="10">
+      <text lang="rus" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>Проверка в узлах:</p>
+          <p>L(-3) = 7</p>
+          <p>L(-1) = -1</p>
+          <p>L(3) = 4</p>
+          <p>L(5) = -6</p>
+          <p>Точки отмечены синим</p>
+        </content>
+      </text>
+    </region>
+  </regions>
+</worksheet>
